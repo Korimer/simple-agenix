@@ -3,16 +3,16 @@
 
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
-    inputs.agenix.url = "github:ryantm/agenix";
+    agenix.url = "github:ryantm/agenix";
     flake-parts.url = "github:hercules-ci/flake-parts";
     systems.url = "github:nix-systems/default";
   };
 
-  outputs = inputs@{flake-parts, systems, ...}: flake-parts.mkFlake {inherit inputs;}
+  outputs = inputs@{flake-parts, systems, ...}: flake-parts.lib.mkFlake {inherit inputs;}
   {
     imports = [
-      ./package
-      ./module
+      ./packages
+      ./modules
     ];
 
     systems = import systems;
